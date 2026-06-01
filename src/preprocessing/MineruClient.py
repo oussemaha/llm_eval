@@ -49,7 +49,7 @@ class MineruClient:
     def extract_from_response(self,response:dict,return_images:bool):
         content=[]
         content_md=[]
-        print(return_images)
+
 
         n_doc=0
         for item in response:
@@ -74,7 +74,7 @@ class MineruClient:
                 else:
                     content.append({"type": "text", "text": i})
                     content_md.append({"type": "text", "text": i})
-        return content,content_md
+        return content
 
     def parse_file(self, files_list:list[str], **kwargs):
         """
@@ -104,7 +104,7 @@ class MineruClient:
                     image_paths.append(file_path)
 
                 if not os.path.exists(file_path):
-                    logger.warning(f"Warning: File not found {file_path}")
+                    logger.warning(f"Warning: File not found {file_path[:100]}... Skipping.")
                     continue
                 
                 # Auto-detect mime type (application/pdf, image/jpeg, etc.)
@@ -136,6 +136,8 @@ if __name__ == "__main__":
     client = MineruClient()
     
     result = client.parse_file(
-        files_list=["/home/oussema/Downloads/Downloads/pdf_test/fiche_de_stim.png","/home/oussema/Downloads/Downloads/pdf_test/1.pdf"],
-        return_images=True    )
+        
+        files_list=["/root/tanit_eval/cr_164.png"],
+        table_enable=True ,
+           backend="hybrid-http-client", server_url="http://localhost:30000")
     print(result)

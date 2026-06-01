@@ -12,6 +12,7 @@ from dotenv import load_dotenv
 import faiss
 from sentence_transformers import SentenceTransformer
 from pydantic import BaseModel
+from langfuse import observe
 
 
 @dataclass
@@ -93,6 +94,7 @@ class FAISSRetriever_Tool:
         persist_dir = os.getenv(
             "faiss_persist_dir",
         )
+        logger.info(f"Initializing FAISSRetriever with index_type='{self.index_type}', embedding_dim={self.embedding_dim}, nlist={self.nlist} and persist_dir='{persist_dir}'")
         if persist_dir and os.path.exists(persist_dir):
             
             self._load(persist_dir)
@@ -230,7 +232,7 @@ class FAISSRetriever_Tool:
     def list_documents(self) -> List[Document]:
         """Return all (non-deleted) documents."""
         return list(self._documents.values())
-
+    @observe()
     def retrieve(
         self,
         query: str,
@@ -387,7 +389,7 @@ if __name__ == "__main__":
     # Initialize the retriever with persistence
     retriever = FAISSRetriever_Tool()
 
-    query = "what's IVF and how it works?"
+    query = "protocols for managing failed IVF cycles with no blastocysts"
     print(f"\nExample retrieval for query: '{query}'")
     results = retriever.retrieve(query, top_k=5)
 

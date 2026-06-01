@@ -21,6 +21,7 @@ A query that appears simple **may require reasoning** if:
 * It depends on **previous medical data**
 * It references **implicit entities** (e.g., “this result”, “that treatment”)
 * It requires **linking multiple prior facts**
+* **Strict Verb Overrides (Reasoning = TRUE):** If the user query contains explicit analytical verbs—such as "interpret", "evaluate", "assess", "diagnose", "grade", or "compare"—the task automatically requires clinical reasoning (`is_reasoning_required = true`). It is never a simple lookup, even if all raw metrics are present.
 
 ---
 
@@ -88,6 +89,7 @@ Generate **semantic retrieval statements (NOT questions)**.
 * "clinical significance of elevated FSH and low AMH"
 
 ---
+
 
 ## **Decision Heuristics (Important)**
 
